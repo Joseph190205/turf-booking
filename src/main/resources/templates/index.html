@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YOUR TURF | Book Your Game</title>
+    <meta name="description" content="Book your premium sports turf online. Choose your date, select your slot and get ready to play.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+    <div class="loader-logo">YOUR<span>TURF</span></div>
+    <div class="loader-line"><span></span></div>
+</div>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+    <div class="nav-container">
+
+        <a href="#home" class="logo">
+            <span class="logo-icon">⚽</span>
+            <span>YOUR<span class="green">TURF</span></span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="#home" class="nav-link active">Home</a>
+
+            <a href="#about" class="nav-link">About</a>
+
+            <!-- ADMIN LOGIN -->
+            <a href="/admin/login" class="nav-link admin-nav-link">
+                <span>⚙</span> Admin Login
+            </a>
+
+            <a href="#facilities" class="nav-link">Facilities</a>
+
+            <a href="#gallery" class="nav-link">Gallery</a>
+
+            <a href="#pricing" class="nav-link">Pricing</a>
+
+            <a href="#contact" class="nav-link">Contact</a>
+
+            <a href="#booking" class="mobile-book">Book Now ↗</a>
+
+        </nav>
+
+        <a href="#booking" class="nav-button">
+            BOOK YOUR SLOT <span>↗</span>
+        </a>
+
+        <button class="hamburger" id="hamburger"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </div>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-background"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content container">
+
+        <div class="hero-tag reveal">
+            <span class="live-dot"></span>
+            YOUR GAME. YOUR GROUND. YOUR MOMENT.
+        </div>
+
+        <h1 class="hero-title reveal">
+            PLAY HARD.<br>
+            <span>WIN BIG.</span>
+        </h1>
+
+        <p class="hero-description reveal">
+            Experience the game like never before.
+            Book your premium sports turf and bring
+            your team together.
+        </p>
+
+        <div class="hero-buttons reveal">
+
+            <a href="#booking" class="btn btn-primary">
+                BOOK YOUR SLOT <span>↗</span>
+            </a>
+
+            <a href="#about" class="btn btn-outline">
+                EXPLORE TURF <span>↓</span>
+            </a>
+
+        </div>
+
+        <div class="hero-stats reveal">
+
+            <div>
+                <h3>100%</h3>
+                <p>SPORTS ENERGY</p>
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div>
+                <h3>24/7</h3>
+                <p>ONLINE BOOKING</p>
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div>
+                <h3>PRO</h3>
+                <p>PLAY EXPERIENCE</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-bottom">
+        <span>SCROLL TO EXPLORE</span>
+        <div class="scroll-line"></div>
+    </div>
+
+    <div class="hero-side-text">LET'S PLAY TOGETHER</div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section class="about section-padding" id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-image reveal">
+
+            <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1000&q=85"
+                 alt="Premium sports football field">
+
+            <div class="image-label">
+                <span>01</span>
+                THE GAME STARTS HERE
+            </div>
+
+            <div class="experience-card">
+                <strong>GAME</strong>
+                <span>ON!</span>
+            </div>
+
+        </div>
+
+        <div class="about-content reveal">
+
+            <div class="section-tag">ABOUT OUR TURF</div>
+
+            <h2 class="section-title">
+                MORE THAN<br>
+                JUST A <span>GAME.</span>
+            </h2>
+
+            <p>
+                Welcome to YOUR TURF, where passion meets performance.
+                Enjoy a premium sports experience with quality playing
+                surfaces, excellent facilities and an atmosphere built
+                for every sports lover.
+            </p>
+
+            <p>
+                Whether you're playing with friends, organising a
+                tournament or practising your skills, this is your
+                space to make every game memorable.
+            </p>
+
+            <div class="about-points">
+                <div><span>✓</span> Premium Playing Surface</div>
+                <div><span>✓</span> Quality Sports Facilities</div>
+                <div><span>✓</span> Easy Online Reservations</div>
+                <div><span>✓</span> Friendly Sports Environment</div>
+            </div>
+
+            <a href="#booking" class="text-link">
+                BOOK YOUR GAME <span>↗</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FACILITIES -->
+<section class="facilities section-padding" id="facilities">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div>
+                <div class="section-tag">WHAT WE OFFER</div>
+                <h2 class="section-title">
+                    BUILT FOR <span>CHAMPIONS.</span>
+                </h2>
+            </div>
+
+            <p>Everything you need for a great sports experience.</p>
+
+        </div>
+
+        <div class="facility-grid">
+
+            <div class="facility-card reveal">
+                <div class="facility-number">01</div>
+                <div class="facility-icon">⚽</div>
+                <h3>SPORTS TURF</h3>
+                <p>Quality artificial playing surface for an enjoyable game.</p>
+                <span class="facility-arrow">↗</span>
+            </div>
+
+            <div class="facility-card reveal">
+                <div class="facility-number">02</div>
+                <div class="facility-icon">💡</div>
+                <h3>FLOODLIGHTS</h3>
+                <p>Enjoy evening matches with proper lighting.</p>
+                <span class="facility-arrow">↗</span>
+            </div>
+
+            <div class="facility-card reveal">
+                <div class="facility-number">03</div>
+                <div class="facility-icon">🚿</div>
+                <h3>CHANGING AREA</h3>
+                <p>Convenient space to get ready before and after games.</p>
+                <span class="facility-arrow">↗</span>
+            </div>
+
+            <div class="facility-card reveal">
+                <div class="facility-number">04</div>
+                <div class="facility-icon">📅</div>
+                <h3>EASY BOOKING</h3>
+                <p>Choose your preferred date and time online.</p>
+                <span class="facility-arrow">↗</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GALLERY -->
+<section class="gallery section-padding" id="gallery">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div>
+                <div class="section-tag">OUR SPACE</div>
+                <h2 class="section-title">
+                    INSIDE THE <span>GAME.</span>
+                </h2>
+            </div>
+
+            <p>Explore the sports experience.</p>
+
+        </div>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item gallery-large reveal">
+
+                <img src="https://images.unsplash.com/photo-1459865264687-595d652de67e?w=1200&q=85"
+                     alt="Sports stadium">
+
+                <div class="gallery-overlay">
+                    <span>01 / TURF EXPERIENCE</span>
+                </div>
+
+            </div>
+
+            <div class="gallery-item reveal">
+
+                <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=900&q=85"
+                     alt="Football field">
+
+                <div class="gallery-overlay">
+                    <span>02 / PLAYING AREA</span>
+                </div>
+
+            </div>
+
+            <div class="gallery-item reveal">
+
+                <img src="https://images.unsplash.com/photo-1518604666860-9ed391f76460?w=900&q=85"
+                     alt="Sports action">
+
+                <div class="gallery-overlay">
+                    <span>03 / SPORTS ENERGY</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PRICING -->
+<section class="pricing section-padding" id="pricing">
+
+    <div class="container">
+
+        <div class="pricing-heading reveal">
+
+            <div class="section-tag">SIMPLE PRICING</div>
+
+            <h2 class="section-title">
+                YOUR GAME. <span>YOUR TIME.</span>
+            </h2>
+
+            <p>Choose your playing time and enjoy every moment.</p>
+
+        </div>
+
+        <div class="pricing-grid">
+
+            <div class="price-card reveal">
+                <div class="price-period">MORNING SESSION</div>
+                <h3>06 AM – 12 PM</h3>
+                <div class="price-amount">₹<span>---</span></div>
+                <p>Per hour</p>
+                <a href="#booking" class="btn btn-outline price-button">
+                    BOOK NOW ↗
+                </a>
+            </div>
+
+            <div class="price-card price-featured reveal">
+                <div class="popular-label">POPULAR SESSION</div>
+                <div class="price-period">EVENING SESSION</div>
+                <h3>04 PM – 10 PM</h3>
+                <div class="price-amount">₹<span>---</span></div>
+                <p>Per hour</p>
+                <a href="#booking" class="btn btn-primary price-button">
+                    BOOK NOW ↗
+                </a>
+            </div>
+
+            <div class="price-card reveal">
+                <div class="price-period">SPECIAL SESSION</div>
+                <h3>WEEKENDS</h3>
+                <div class="price-amount">₹<span>---</span></div>
+                <p>Per hour</p>
+                <a href="#booking" class="btn btn-outline price-button">
+                    BOOK NOW ↗
+                </a>
+            </div>
+
+        </div>
+
+        <p class="price-note">
+            *Sample pricing placeholders. Final rates will be configured by the turf administrator.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- BOOKING -->
+<section class="booking section-padding" id="booking">
+
+    <div class="container booking-grid">
+
+        <div class="booking-info reveal">
+
+            <div class="section-tag">RESERVE YOUR GAME</div>
+
+            <h2 class="section-title">
+                YOUR NEXT<br>
+                GAME IS <span>CALLING.</span>
+            </h2>
+
+            <p>
+                Don't wait for the perfect moment.
+                Pick your slot, gather your team
+                and get ready to play.
+            </p>
+
+            <div class="booking-benefit">
+                <span>✓</span>
+                Simple booking process
+            </div>
+
+            <div class="booking-benefit">
+                <span>✓</span>
+                Select your preferred timing
+            </div>
+
+            <div class="booking-benefit">
+                <span>✓</span>
+                Pay directly at the turf
+            </div>
+
+            <div class="booking-contact">
+                <span>NEED HELP?</span>
+                <h3>Contact Our Team</h3>
+                <a href="#contact">Get in touch ↗</a>
+            </div>
+
+        </div>
+
+
+        <!-- BOOKING FORM -->
+        <div class="booking-form-card reveal">
+
+            <div class="form-header">
+
+                <div>
+                    <span>BOOKING PORTAL</span>
+                    <h3>BOOK YOUR SLOT</h3>
+                </div>
+
+                <div class="form-icon">⚽</div>
+
+            </div>
+
+            <form id="bookingForm">
+
+                <label for="bookingDate">SELECT DATE</label>
+
+                <input type="date" id="bookingDate" required>
+
+                <label>SELECT TIME SLOT</label>
+
+                <!-- DATABASE-DRIVEN TIME SLOTS -->
+                <div class="slot-grid" id="slotGrid">
+                    <p class="slot-message">
+                        Loading available slots...
+                    </p>
+                </div>
+
+                <input type="hidden" id="selectedSlot" required>
+
+                <div class="form-two-column">
+
+                    <div>
+                        <label for="customerName">YOUR NAME</label>
+
+                        <input type="text"
+                               id="customerName"
+                               placeholder="Enter your name"
+                               maxlength="80"
+                               required>
+                    </div>
+
+                    <div>
+                        <label for="customerPhone">PHONE NUMBER</label>
+
+                        <input type="tel"
+                               id="customerPhone"
+                               placeholder="10-digit mobile number"
+                               pattern="[6-9][0-9]{9}"
+                               maxlength="10"
+                               required>
+                    </div>
+
+                </div>
+
+                <label for="customerEmail">EMAIL ADDRESS</label>
+
+                <input type="email"
+                       id="customerEmail"
+                       placeholder="your@email.com"
+                       required>
+
+                <div class="booking-summary">
+
+                    <span>SELECTED SLOT</span>
+
+                    <strong id="summarySlot">
+                        Not selected
+                    </strong>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary booking-submit">
+                    CONTINUE TO BOOKING <span>↗</span>
+                </button>
+
+                <p class="form-disclaimer">
+                    Your booking will be confirmed after successful submission.
+                    Payment is made directly at the turf.
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact section-padding" id="contact">
+
+    <div class="container contact-container reveal">
+
+        <div>
+            <div class="section-tag">COME PLAY WITH US</div>
+
+            <h2 class="section-title">
+                READY TO <span>PLAY?</span>
+            </h2>
+
+            <p>
+                Bring your team. Book your slot. Make memories.
+            </p>
+        </div>
+
+        <a href="#booking" class="btn btn-primary">
+            RESERVE YOUR SLOT ↗
+        </a>
+
+    </div>
+
+    <div class="container contact-details">
+
+        <div>
+            <span>LOCATION</span>
+            <h3>YOUR TURF ADDRESS</h3>
+            <p>Coimbatore, Tamil Nadu</p>
+        </div>
+
+        <div>
+            <span>PHONE</span>
+            <h3>+91 XXXXX XXXXX</h3>
+            <p>Contact us for enquiries</p>
+        </div>
+
+        <div>
+            <span>OPENING HOURS</span>
+            <h3>YOUR TURF TIMINGS</h3>
+            <p>Check availability online</p>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <a href="#home" class="logo">
+            <span class="logo-icon">⚽</span>
+            YOUR<span class="green">TURF</span>
+        </a>
+
+        <p>MADE FOR THE LOVE OF THE GAME.</p>
+
+        <div class="footer-links">
+
+            <a href="#home">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="#booking">Book Now</a>
+
+            <a href="#contact">Contact</a>
+
+        </div>
+
+        <!-- ADMIN LOGIN FOOTER LINK -->
+        <div class="footer-admin">
+
+            <a href="/admin/login">
+                <span>⚙</span> TURF ADMIN LOGIN
+            </a>
+
+        </div>
+
+        <span class="copyright">
+            © <span id="currentYear"></span>
+            YOUR TURF. ALL RIGHTS RESERVED.
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- ADMIN LINK STYLING -->
+<style>
+
+    .admin-nav-link {
+        color: #54f28c !important;
+        font-weight: 800;
+    }
+
+    .admin-nav-link:hover {
+        color: #ffffff !important;
+    }
+
+    .footer-admin {
+        margin: 12px 0 18px;
+        text-align: center;
+    }
+
+    .footer-admin a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        color: #54f28c;
+        border: 1px solid rgba(84, 242, 140, .3);
+        border-radius: 30px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        transition: .3s ease;
+    }
+
+    .footer-admin a:hover {
+        color: #07130b;
+        background: #54f28c;
+        transform: translateY(-2px);
+    }
+
+    .footer-admin a span {
+        font-size: 15px;
+    }
+
+</style>
+
+
+<!-- JAVASCRIPT -->
+<script th:src="@{/js/script.js}"></script>
+
+</body>
+</html>

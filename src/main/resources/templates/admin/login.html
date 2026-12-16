@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Turf Admin Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #080d12;
+            color: white;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            border-radius: 18px;
+            background: #111c22;
+            border: 1px solid #263a36;
+            box-shadow: 0 20px 60px #0008;
+        }
+
+        .logo {
+            color: #42e69b;
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #9aaca6;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 9px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 9px;
+            border: 1px solid #344b43;
+            background: #0a1415;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #42e69b;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #42e69b;
+            color: #07130d;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #28c982;
+        }
+
+        .error {
+            margin-top: 18px;
+            padding: 12px;
+            background: #401c20;
+            color: #ff9999;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .success {
+            margin-top: 18px;
+            padding: 12px;
+            background: #123426;
+            color: #42e69b;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #9aaca6;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        @media(max-width: 480px) {
+            .login-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="logo">TURF ADMIN</div>
+
+        <h2>Welcome Back</h2>
+
+        <p class="subtitle">
+            Sign in to access your turf management dashboard.
+        </p>
+
+        <form th:action="@{/admin/login}" method="post">
+
+            <!-- CSRF protection -->
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <label for="username">Username</label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter admin username"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter admin password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">
+                LOGIN TO DASHBOARD
+            </button>
+
+        </form>
+
+        <div th:if="${param.error}" class="error">
+            Invalid username or password.
+        </div>
+
+        <div th:if="${param.logout}" class="success">
+            You have logged out successfully.
+        </div>
+
+        <a href="/" class="back">
+            ← Back to Turf Website
+        </a>
+
+    </div>
+
+</body>
+</html>

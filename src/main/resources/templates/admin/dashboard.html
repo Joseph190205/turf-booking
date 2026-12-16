@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turf Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080d12;
+            color: #f4f7f5;
+        }
+
+        header {
+            background: #111c22;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #263a36;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: 800;
+            color: #42e69b;
+        }
+
+        .logout {
+            background: #42e69b;
+            color: #07130d;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        main {
+            padding: 35px 5%;
+        }
+
+        .subtitle {
+            color: #91a39c;
+            margin: 10px 0 30px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: #111c22;
+            border: 1px solid #263a36;
+            padding: 25px;
+            border-radius: 13px;
+        }
+
+        .card p {
+            color: #9aaca6;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            color: #42e69b;
+            font-size: 32px;
+        }
+
+        .table-section {
+            margin-top: 35px;
+            background: #111c22;
+            border: 1px solid #263a36;
+            border-radius: 13px;
+            padding: 25px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #263a36;
+            font-size: 14px;
+        }
+
+        th {
+            color: #42e69b;
+            background: #0a1415;
+        }
+
+        td {
+            color: #d5e0da;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #263a36;
+        }
+
+        .empty {
+            color: #9aaca6;
+            padding: 25px 0;
+        }
+
+        @media(max-width: 900px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 25px 15px;
+            }
+
+            header {
+                padding: 18px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">TURF ADMIN</div>
+
+    <form th:action="@{/admin/logout}" method="post">
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <button class="logout" type="submit">Logout</button>
+    </form>
+</header>
+
+<main>
+
+    <h1>Dashboard Overview</h1>
+    <p class="subtitle">
+        Live booking information from your database.
+    </p>
+
+    <div class="stats">
+
+        <div class="card">
+            <p>Total Bookings</p>
+            <h2 th:text="${totalBookings}">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Today's Bookings</p>
+            <h2 th:text="${todayBookings}">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Pending Bookings</p>
+            <h2 th:text="${pendingBookings}">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Confirmed Bookings</p>
+            <h2 th:text="${confirmedBookings}">0</h2>
+        </div>
+
+    </div>
+
+    <section class="table-section">
+
+        <h2>Customer Bookings</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Booking Date</th>
+                        <th>Time</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Payment</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="booking : ${bookings}">
+
+                        <td th:text="${booking.bookingReference}"></td>
+
+                        <td th:text="${booking.customerName}"></td>
+
+                        <td th:text="${booking.customerPhone}"></td>
+
+                        <td th:text="${booking.customerEmail}"></td>
+
+                        <td th:text="${booking.slot.slotDate}"></td>
+
+                        <td>
+                            <span th:text="${booking.slot.startTime}"></span>
+                            -
+                            <span th:text="${booking.slot.endTime}"></span>
+                        </td>
+
+                        <td>
+                            ₹<span th:text="${booking.slot.price}"></span>
+                        </td>
+
+                        <td>
+                            <span class="status"
+                                  th:text="${booking.bookingStatus}">
+                            </span>
+                        </td>
+
+                        <td>OFFLINE - UNPAID</td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(bookings)}">
+                        <td colspan="9" class="empty">
+                            No bookings found.
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
